@@ -1,0 +1,31 @@
+{
+  "modes": [
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "icon": "🎮",
+      "actions": [
+        { "type": "SetPowerPlan", "parameters": { "planName": "High performance" } },
+        { "type": "LaunchApp", "parameters": { "path": "C:\\Windows\\System32\\notepad.exe" } }
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Work",
+      "icon": "💼",
+      "actions": [
+        { "type": "SetPowerPlan", "parameters": { "planName": "Balanced" } },
+        { "type": "LaunchApp", "parameters": { "path": "C:\\Windows\\System32\\notepad.exe" } }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Study",
+      "icon": "📚",
+      "actions": [
+        { "type": "SetPowerPlan", "parameters": { "planName": "Balanced" } },
+        { "type": "LaunchApp", "parameters": { "path": "C:\\Windows\\System32\\notepad.exe" } }
+      ]
+    }
+  ]
+}

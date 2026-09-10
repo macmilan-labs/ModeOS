@@ -1,0 +1,164 @@
+<views:ChromedWindow x:Class="ModeOS.Views.ModeEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ModeOS.ViewModels"
+        xmlns:views="clr-namespace:ModeOS.Views"
+        Title="{Binding WindowTitle}" Height="674" Width="560"
+        Background="{StaticResource BackgroundBrush}"
+        WindowStartupLocation="CenterOwner"
+        MinWidth="480" MinHeight="514">
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="34"/> <!-- Custom title bar -->
+                <RowDefinition Height="*"/>  <!-- Existing editor content, unchanged -->
+            </Grid.RowDefinitions>
+
+            <!-- Custom ModeOS title bar - same shared implementation as MainWindow -->
+            <views:TitleBar Grid.Row="0" Title="{Binding WindowTitle}"/>
+
+            <!-- Existing editor content - unchanged from before this task -->
+            <Grid Grid.Row="1" Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Cancel affordance -->
+            <RowDefinition Height="Auto"/> <!-- Title + subtitle -->
+            <RowDefinition Height="Auto"/> <!-- Identity card -->
+            <RowDefinition Height="Auto"/> <!-- Actions header -->
+            <RowDefinition Height="*"/>    <!-- Actions list -->
+            <RowDefinition Height="Auto"/> <!-- Add action button -->
+            <RowDefinition Height="Auto"/> <!-- Validation -->
+            <RowDefinition Height="Auto"/> <!-- Footer -->
+        </Grid.RowDefinitions>
+
+        <!-- Back / cancel affordance -->
+        <Button Grid.Row="0" Content="← Back" HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}"
+                Padding="10,5" FontSize="12" Margin="0,0,0,14" Command="{Binding CancelCommand}"/>
+
+        <!-- Title + subtitle -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,20">
+            <TextBlock Text="{Binding HeaderTitle}" Style="{StaticResource PageTitleText}"/>
+            <TextBlock Text="{Binding HeaderSubtitle}" Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Identity: icon + name -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                    <TextBlock Text="Icon" Style="{StaticResource EyebrowText}" Margin="0,0,0,6"/>
+                    <TextBox Text="{Binding Icon, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource AppTextBox}"
+                             Width="56" HorizontalContentAlignment="Center" FontSize="20"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Mode name" Style="{StaticResource EyebrowText}" Margin="0,0,0,6"/>
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource AppTextBox}" FontSize="15"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Actions header -->
+        <Grid Grid.Row="3" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Actions" Style="{StaticResource SectionTitleText}" VerticalAlignment="Center"/>
+            <Border Grid.Column="1" Style="{StaticResource BadgeBorder}">
+                <TextBlock Text="{Binding Actions.Count, StringFormat='{}{0} Configured'}"
+                           Style="{StaticResource CaptionText}" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+
+        <!-- Actions list -->
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Empty state -->
+                <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,0,0,8"
+                        Visibility="{Binding HasNoActions, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="No actions yet. Add one below to define what this mode does."
+                               Style="{StaticResource BodyText}" TextAlignment="Center"/>
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding Actions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource ActionRowBorder}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Background="{StaticResource SurfaceElevatedBrush}"
+                                            CornerRadius="7" Width="34" Height="34" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding TypeIcon}" FontSize="15"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding TypeLabel}" Style="{StaticResource EyebrowText}"/>
+                                        <TextBlock Text="{Binding DetailText}" Style="{StaticResource BodyText}"
+                                                   Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="↑" Style="{StaticResource IconButton}"
+                                                Command="{Binding DataContext.MoveActionUpCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+                                        <Button Content="↓" Style="{StaticResource IconButton}"
+                                                Command="{Binding DataContext.MoveActionDownCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+                                        <Button Content="✎" Style="{StaticResource IconButton}"
+                                                Command="{Binding DataContext.EditActionCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+                                        <Button Content="✕" Style="{StaticResource IconButton}" Foreground="{StaticResource ErrorBrush}"
+                                                Command="{Binding DataContext.RemoveActionCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Add action -->
+        <Button Grid.Row="5" Content="+ Add Action" Style="{StaticResource SecondaryButton}"
+                HorizontalAlignment="Stretch" Margin="0,10,0,0" Command="{Binding AddActionCommand}"/>
+
+        <!-- Validation message -->
+        <TextBlock Grid.Row="6" Text="{Binding ValidationMessage}" Foreground="{StaticResource ErrorBrush}"
+                    Visibility="{Binding HasValidationMessage, Converter={StaticResource BoolToVis}}"
+                    Margin="0,12,0,0" TextWrapping="Wrap"/>
+
+        <!-- Footer: Delete Mode (left, only when editing) + Cancel/Save (right) -->
+        <Grid Grid.Row="7" Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Delete Mode" Style="{StaticResource DangerButton}"
+                    HorizontalAlignment="Left"
+                    Visibility="{Binding IsNewMode, Converter={StaticResource InverseBoolToVis}}"
+                    Command="{Binding DeleteModeCommand}"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding CancelCommand}"/>
+                <Button Content="Save Mode" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"/>
+            </StackPanel>
+        </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</views:ChromedWindow>

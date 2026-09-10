@@ -1,0 +1,43 @@
+﻿# Build output
+bin/
+obj/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Test output
+TestResults/
+
+# Local Git metadata
+.modeos-git/
+
+# Local application data
+*.log
+
+# ModeOS backup files
+*.backup
+*.bak
+
+# Historical ModeOS archives
+ModeOS-V0.1/
+ModeOS-V0.2/
+ModeOS-V0.3/
+ModeOS-V0.3.1/
+ModeOS-V0.3.2/
+ModeOS-V0.3.3/
+ModeOS-V0.3.4/
+ModeOS-V0.1.zip
+ModeOS-V0.2.zip
+ModeOS-V0.3.zip
+ModeOS-V0.3.1.zip
+ModeOS-V0.3.2.zip
+ModeOS-V0.3.3.zip
+ModeOS-V0.3.4.zip
+
+# Unrelated files
+*.exe
+*.pdf
+ModeOS-V0.4.zip
