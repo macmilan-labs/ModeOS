@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ModeOS</RootNamespace>
+    <AssemblyName>ModeOS</AssemblyName>
+    <Version>0.5.0</Version>
+    <ApplicationIcon></ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ship a default config file alongside the exe so first-run has something to copy from -->
+    <None Update="Configuration\DefaultModes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <InternalsVisibleTo Include="ModeOS.Tests" />
+  </ItemGroup>
+
+</Project>

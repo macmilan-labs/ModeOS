@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "p1/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore ModeOS.sln
+
+      - name: Build
+        run: dotnet build ModeOS.sln --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test ModeOS.sln --no-build --configuration Release --verbosity normal
